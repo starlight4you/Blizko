@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Pointer cursor with motion lines, mirroring iOS cursorarrow.motionlines -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M11.5,3.5L11.5,18.2l3.45,-3.35 2.45,5.15 2.15,-1.0 -2.45,-5.15 4.4,-0.35z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M3,7.5h5.5v1.6H3zM4.5,11.2h4v1.6h-4zM3,14.9h5.5v1.6H3z" />
+</vector>

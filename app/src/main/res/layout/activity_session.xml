@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <SurfaceView
+        android:id="@+id/surfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Remote Mac desktop"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
+    <app.bystarlight.blizko.ui.PointerOverlayView
+        android:id="@+id/pointerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <app.bystarlight.blizko.ui.RemoteTouchView
+        android:id="@+id/touchView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_session_top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="8dp"
+        android:paddingTop="6dp"
+        android:paddingRight="6dp"
+        android:paddingBottom="6dp">
+
+        <ImageButton
+            android:id="@+id/backButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="断开连接"
+            android:src="@drawable/ic_close"
+            app:tint="@color/white" />
+
+        <LinearLayout
+            android:id="@+id/titleGroup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="vertical"
+            android:paddingVertical="2dp">
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#B3FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/fullscreenButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="全屏"
+            android:src="@drawable/ic_fullscreen"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/infoButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="会话详情"
+            android:src="@drawable/ic_info"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/statsHud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="76dp"
+        android:background="@drawable/bg_hud"
+        android:fontFamily="monospace"
+        android:padding="10dp"
+        android:textColor="@color/on_surface"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/bottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="10dp">
+
+        <!-- Floating iOS-style ControlStrip: dark glass capsule + separate circular fold handle. -->
+        <FrameLayout
+            android:id="@+id/controlStripContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/controlStripRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/controlCapsule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_session_strip"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:outlineProvider="background"
+                    android:paddingLeft="6dp"
+                    android:paddingRight="6dp">
+
+                    <ImageButton
+                        android:id="@+id/modeButton"
+                        style="@style/Widget.Blizko.StripIcon"
+                        android:contentDescription="触控模式"
+                        android:src="@drawable/ic_touch"
+                        app:tint="@color/white" />
+
+                    <ImageButton
+                        android:id="@+id/keyboardButton"
+                        style="@style/Widget.Blizko.StripIcon"
+                        android:layout_marginStart="2dp"
+                        android:contentDescription="键盘"
+                        android:src="@drawable/ic_keyboard"
+                        app:tint="@color/white" />
+
+                    <ImageButton
+                        android:id="@+id/pasteButton"
+                        style="@style/Widget.Blizko.StripIcon"
+                        android:layout_marginStart="2dp"
+                        android:contentDescription="粘贴"
+                        android:src="@drawable/ic_paste"
+                        app:tint="@color/white" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="22dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:background="@drawable/bg_strip_divider"
+                        android:importantForAccessibility="no" />
+
+                    <ImageButton
+                        android:id="@+id/hidpiButton"
+                        style="@style/Widget.Blizko.StripIcon"
+                        android:contentDescription="显示缩放"
+                        android:src="@drawable/ic_display"
+                        app:tint="@color/white" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="22dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:background="@drawable/bg_strip_divider"
+                        android:importantForAccessibility="no" />
+
+                    <ImageButton
+                        android:id="@+id/moreButton"
+                        style="@style/Widget.Blizko.StripIcon"
+                        android:contentDescription="更多"
+                        android:src="@drawable/ic_more_horiz"
+                        app:tint="@color/white" />
+
+                    <ImageButton
+                        android:id="@+id/exitFullscreenButton"
+                        style="@style/Widget.Blizko.StripIcon"
+                        android:layout_marginStart="2dp"
+                        android:contentDescription="退出全屏"
+                        android:src="@drawable/ic_fullscreen_exit"
+                        android:visibility="gone"
+                        app:tint="@color/white" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/foldButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_session_circle"
+                    android:contentDescription="收起操作栏"
+                    android:elevation="6dp"
+                    android:outlineProvider="background"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/white" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Mac keyboard accessory dock, sitting below the floating control strip. -->
+        <LinearLayout
+            android:id="@+id/keyboardDock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_session_dock"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/modCtrl"
+                        style="@style/Widget.Blizko.SessionToggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:checkable="true"
+                        android:text="⌃" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/modOpt"
+                        style="@style/Widget.Blizko.SessionToggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:checkable="true"
+                        android:text="⌥" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/modShift"
+                        style="@style/Widget.Blizko.SessionToggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:checkable="true"
+                        android:text="⇧" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/modCmd"
+                        style="@style/Widget.Blizko.SessionToggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:checkable="true"
+                        android:text="⌘" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="20dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:background="@drawable/bg_strip_divider"
+                        android:importantForAccessibility="no" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyEsc"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="esc" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyTab"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:text="tab" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyBackspace"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:text="⌫" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyReturn"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:text="return" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="20dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:background="@drawable/bg_strip_divider"
+                        android:importantForAccessibility="no" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyLeft"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="←" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyDown"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:text="↓" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyUp"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:text="↑" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/keyRight"
+                        style="@style/Widget.Blizko.SessionKeyCap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="5dp"
+                        android:text="→" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/typeInput"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_session_input"
+                    android:hint="输入文字…"
+                    android:imeOptions="actionSend|flagNoExtractUi"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="#80FFFFFF"
+                    android:textSize="15sp" />
+
+                <ImageButton
+                    android:id="@+id/sendTextButton"
+                    style="@style/Widget.Blizko.StripIcon"
+                    android:layout_marginStart="4dp"
+                    android:contentDescription="发送"
+                    android:src="@drawable/ic_send"
+                    app:tint="@color/white" />
+
+                <ImageButton
+                    android:id="@+id/dockClose"
+                    style="@style/Widget.Blizko.StripIcon"
+                    android:layout_marginStart="2dp"
+                    android:contentDescription="隐藏键盘"
+                    android:src="@drawable/ic_keyboard_hide"
+                    app:tint="@color/white" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/connectingPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <FrameLayout
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="@drawable/bg_icon_tile">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mac"
+                app:tint="@color/primary" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/panelTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:textColor="@color/on_surface"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/panelProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:indeterminate="true"
+            app:indicatorColor="@color/primary"
+            app:trackColor="@color/outline_variant" />
+
+        <TextView
+            android:id="@+id/panelStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/panelDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textColor="@color/warning"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/panelRetry"
+                style="@style/Widget.Blizko.Button.Filled"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="重试"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/panelClose"
+                style="@style/Widget.Blizko.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="关闭"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

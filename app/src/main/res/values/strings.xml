@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Blizko</string>
+    <string name="app_website">https://blizko.bystarlight.app</string>
+    <string name="app_copyright">Copyright © 2026 Starlight</string>
+    <string name="app_license">GPL-3.0-or-later</string>
+</resources>
